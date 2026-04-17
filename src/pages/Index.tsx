@@ -13,6 +13,14 @@ export default function Index() {
     <div className="min-h-screen bg-transparent text-foreground relative">
       <StarryBackground />
       <ForestAmbience />
+      {/* Mobile-only: dark vignette that protects center text from tree overlap */}
+      <div
+        className="md:hidden fixed inset-0 pointer-events-none"
+        style={{
+          zIndex: 6,
+          background: 'radial-gradient(ellipse 55% 100% at 50% 50%, hsl(220 14% 4% / 0.72) 0%, transparent 100%)',
+        }}
+      />
       <div className="relative z-10">
         <Navbar />
         <HeroSection />

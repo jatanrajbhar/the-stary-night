@@ -133,55 +133,55 @@ function HorizontalTree({
   swayDelay: string;
 }) {
   const isMobile = useIsMobile();
-  const W = isMobile ? 185 : 380;
+  const W = isMobile ? 125 : 380;
   const H = useWindowHeight();
 
   // Dynamically scatter origins top-to-bottom with varied sizes and angles
   const origins = useMemo(() => {
     const rng = seededRand(seed * 13 + 4481);
     const list: { yFrac: number; baseAngle: number; length: number; depth: number }[] = [];
-    let y = rng() * 0.04;   // random start near top
+    let y = rng() * 0.04;
 
-    const maxOrigins = isMobile ? 10 : 16;
+    const maxOrigins = isMobile ? 9 : 16;
     while (y < 1.02 && list.length < maxOrigins) {
-      // Tier of branch: small spur / medium cluster / large main branch
       const roll = rng();
       let length: number, depth: number;
       if (roll < 0.22) {
-        length = isMobile ? 14 + rng() * 18 : 18 + rng() * 28;   // mobile: 14–32 px
-        depth  = isMobile ? 3 : 3 + Math.floor(rng() * 2);
+        length = isMobile ? 10 + rng() * 12 : 18 + rng() * 28;   // mobile: 10–22 px
+        depth  = isMobile ? 2 : 3 + Math.floor(rng() * 2);
       } else if (roll < 0.60) {
-        length = isMobile ? 32 + rng() * 26 : 48 + rng() * 42;   // mobile: 32–58 px
-        depth  = isMobile ? 4 : 5 + Math.floor(rng() * 2);
+        length = isMobile ? 20 + rng() * 18 : 48 + rng() * 42;   // mobile: 20–38 px
+        depth  = isMobile ? 3 : 5 + Math.floor(rng() * 2);
       } else {
-        length = isMobile ? 52 + rng() * 24 : 78 + rng() * 38;   // mobile: 52–76 px
-        depth  = isMobile ? 5 : 6 + Math.floor(rng() * 2);
+        length = isMobile ? 32 + rng() * 16 : 78 + rng() * 38;   // mobile: 32–48 px
+        depth  = isMobile ? 4 : 6 + Math.floor(rng() * 2);
       }
 
-      // Angle zone: horizontal / diagonal / steep — fully independent of y position
+      // Angle zone — on mobile bias heavily toward up/down to hug the edge
       const zone = rng();
       let baseAngle: number;
-      if (zone < 0.35) {
-        // Horizontal-ish — on mobile keep tighter to edge
+      if (zone < 0.25) {
+        // Nearly flat — very short inward reach on mobile
         baseAngle = isMobile
-          ? (rng() - 0.5) * 0.30                      // mobile: ±0.15 rad
-          : (rng() - 0.5) * 0.40;                     // desktop: ±0.20 rad
-      } else if (zone < 0.70) {
-        // Diagonal — spread up or down at moderate angle
+          ? (rng() - 0.5) * 0.16                     // mobile: ±0.08 rad (nearly horizontal)
+          : (rng() - 0.5) * 0.40;
+      } else if (zone < 0.55) {
+        // Diagonal
         const sign = rng() > 0.5 ? 1 : -1;
         baseAngle = isMobile
-          ? sign * (0.45 + rng() * 0.40)              // mobile: ±0.45–0.85 rad (more upward)
+          ? sign * (0.60 + rng() * 0.35)             // mobile: ±0.60–0.95 rad (steep diagonal)
           : sign * (0.30 + rng() * 0.55);
       } else {
-        // Steep — runs mostly up/down along the edge (creates top/bottom fill)
+        // Steep — runs along the edge vertically
         const sign = rng() > 0.5 ? 1 : -1;
-        baseAngle = sign * (0.78 + rng() * 0.48);    // ±0.78–1.26 rad
+        baseAngle = isMobile
+          ? sign * (1.0 + rng() * 0.40)              // mobile: ±1.0–1.4 rad (near vertical)
+          : sign * (0.78 + rng() * 0.48);
       }
 
       list.push({ yFrac: Math.min(y, 0.99), baseAngle, length, depth });
 
-      // Irregular gap — bunches and gaps for natural feel
-      y += isMobile ? 0.06 + rng() * 0.10 : 0.036 + rng() * 0.10;
+      y += isMobile ? 0.07 + rng() * 0.10 : 0.036 + rng() * 0.10;
     }
     return list;
   }, [seed, H, isMobile]);
