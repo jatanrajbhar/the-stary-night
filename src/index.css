@@ -15,7 +15,7 @@
     --popover: 220 14% 7%;
     --popover-foreground: 0 0% 93%;
 
-    --primary: 160 84% 39%;
+    --primary: 210 100% 62%;
     --primary-foreground: 220 14% 4%;
 
     --secondary: 220 14% 11%;
@@ -24,7 +24,7 @@
     --muted: 220 14% 11%;
     --muted-foreground: 0 0% 45%;
 
-    --accent: 160 84% 39%;
+    --accent: 210 100% 62%;
     --accent-foreground: 220 14% 4%;
 
     --destructive: 0 84.2% 60.2%;
@@ -32,7 +32,7 @@
 
     --border: 220 14% 14%;
     --input: 220 14% 14%;
-    --ring: 160 84% 39%;
+    --ring: 210 100% 62%;
 
     --radius: 0.5rem;
 
@@ -42,12 +42,12 @@
 
     --sidebar-background: 220 14% 4%;
     --sidebar-foreground: 0 0% 93%;
-    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary: 210 100% 62%;
     --sidebar-primary-foreground: 220 14% 4%;
     --sidebar-accent: 220 14% 11%;
     --sidebar-accent-foreground: 0 0% 93%;
     --sidebar-border: 220 14% 14%;
-    --sidebar-ring: 160 84% 39%;
+    --sidebar-ring: 210 100% 62%;
   }
 }
 
@@ -88,7 +88,7 @@
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(160 60% 60%));
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(270 80% 70%));
   }
 
   .glow {
@@ -149,60 +149,13 @@
   50%       { opacity: 1;   transform: scale(1.15); }
 }
 
-/* ── Forest Ambience ──────────────────────────────────────────── */
-@keyframes leaf-sway {
-  0%, 100% { transform: rotate(-1.4deg); }
-  50%       { transform: rotate(1.4deg); }
+/* ── Space Theme ──────────────────────────────────────────────── */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-r, 60px)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--orbit-r, 60px)) rotate(-360deg); }
 }
 
-@keyframes tree-sway {
-  0%, 100% { transform: rotate(-1.8deg); }
-  25%       { transform: rotate(-0.4deg); }
-  50%       { transform: rotate(1.8deg); }
-  75%       { transform: rotate(0.3deg); }
-}
-
-@keyframes wing-flap {
-  0%, 100% { transform: scaleY(1); }
-  50%       { transform: scaleY(0.12); }
-}
-
-@keyframes fly-lr {
-  from { transform: translateX(0) translateY(0); }
-  20%  { transform: translateX(20vw) translateY(-8px); }
-  40%  { transform: translateX(40vw) translateY(5px); }
-  60%  { transform: translateX(60vw) translateY(-6px); }
-  80%  { transform: translateX(80vw) translateY(4px); }
-  to   { transform: translateX(calc(100vw + 80px)) translateY(0); }
-}
-
-@keyframes fly-rl {
-  from { transform: translateX(0) translateY(0); }
-  20%  { transform: translateX(-20vw) translateY(-8px); }
-  40%  { transform: translateX(-40vw) translateY(5px); }
-  60%  { transform: translateX(-60vw) translateY(-6px); }
-  80%  { transform: translateX(-80vw) translateY(4px); }
-  to   { transform: translateX(calc(-100vw - 80px)) translateY(0); }
-}
-
-@keyframes bird-rise {
-  0%   { transform: translate(0, 0);          opacity: 0; }
-  8%   { opacity: 1; }
-  92%  { opacity: 1; }
-  100% { transform: translate(52vw, -68vh);   opacity: 0; }
-}
-
-@keyframes bird-wing {
-  0%, 100% { d: path("M 4 14 Q 14 4 22 14 Q 30 4 40 14"); }
-  50%       { d: path("M 4 14 Q 14 20 22 14 Q 30 20 40 14"); }
-}
-
-@keyframes dragon-lr {
-  0%   { transform: translateX(0) translateY(0) rotate(0deg); }
-  15%  { transform: translateX(15vw) translateY(-18px) rotate(4deg); }
-  30%  { transform: translateX(30vw) translateY(10px) rotate(-3deg); }
-  50%  { transform: translateX(50vw) translateY(-14px) rotate(5deg); }
-  70%  { transform: translateX(70vw) translateY(8px) rotate(-2deg); }
-  85%  { transform: translateX(85vw) translateY(-10px) rotate(3deg); }
-  to   { transform: translateX(calc(100vw + 90px)) translateY(0) rotate(0deg); }
+@keyframes planet-pulse {
+  0%, 100% { box-shadow: 0 0 20px -4px hsl(var(--primary) / 0.4), 0 0 60px -20px hsl(var(--primary) / 0.15); }
+  50%       { box-shadow: 0 0 35px -4px hsl(var(--primary) / 0.7), 0 0 90px -15px hsl(var(--primary) / 0.3); }
 }

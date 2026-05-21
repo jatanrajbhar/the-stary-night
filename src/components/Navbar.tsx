@@ -57,7 +57,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="/jatanr.pdf"
+            href="/Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-xs px-3 py-1.5 rounded border border-primary/40 text-primary hover:bg-primary/10 transition-colors"
@@ -98,7 +98,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="/jatanr.pdf"
+                href="/Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={close}

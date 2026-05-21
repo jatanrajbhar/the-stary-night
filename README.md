@@ -1,14 +1,14 @@
 # Jatan Rajbhar — Portfolio
 
-Personal portfolio website for Jatan Rajbhar, full-stack developer based in Mumbai, India. Features an immersive night-forest theme with animated trees, a live starry sky, forest ambience audio, and timed creature animations.
+Personal portfolio website for Jatan Rajbhar, full-stack developer based in Mumbai, India. Features an immersive space theme with a live starry sky, drifting nebulae, random comets, and UFO flyovers.
 
 ## Live Features
 
-- **Starry night background** — canvas-rendered sky with drifting nebula, 420 stars, parallax layers, and shooting stars
-- **Fractal tree system** — seeded recursive SVG trees growing from both screen edges with per-branch bezier curves, scattered leaf clusters, and layered wind sway
-- **Forest ambience audio** — togglable soundtrack with fade in/out; timed creature animations (flies, bird, dragonfly) synced to audio timestamps
-- **Falling leaves** — canvas-based leaf physics with oscillating wind model
-- **Responsive** — mobile-optimized tree density, hamburger nav, and adjusted branch reach for narrow screens
+- **Starry night background** — GPU-accelerated canvas with 350 stars (twinkling, colored halos on large stars), drifting nebula clouds, and shooting stars
+- **Random comets** — tapered gradient tails with glowing nuclei; spawn every 2–7 s from random screen edges in cyan, blue, gold, or purple
+- **UFO flyovers** — detailed flying saucer with dome, glow ring, green tractor beam, and 5 independently blinking colored lights; crosses the screen every 10–24 s with a gentle bob
+- **Space color theme** — electric blue accent (`hsl(210 100% 62%)`) across all UI elements, with blue→purple gradient text
+- **Responsive** — mobile hamburger nav, fluid layout across all screen sizes
 
 ## Stack
 
@@ -17,8 +17,7 @@ Personal portfolio website for Jatan Rajbhar, full-stack developer based in Mumb
 | Framework | React 18 + TypeScript |
 | Build | Vite |
 | Styling | Tailwind CSS + shadcn/ui |
-| Animation | Framer Motion |
-| 3D / Canvas | React Three Fiber, Three.js |
+| Animation | Framer Motion + Canvas API |
 | Font | Space Grotesk · JetBrains Mono |
 
 ## Project Structure
@@ -26,20 +25,19 @@ Personal portfolio website for Jatan Rajbhar, full-stack developer based in Mumb
 ```text
 src/
 ├── components/
-│   ├── StarryBackground.tsx   # Canvas sky — stars, nebula, shooting stars
-│   ├── ForestAmbience.tsx     # Trees, falling leaves, audio, creature SVGs
+│   ├── StarryBackground.tsx   # Canvas sky — stars, nebula, shooting stars (GPU-accelerated, no parallax)
+│   ├── SpaceVisitors.tsx      # Canvas overlay — comets and UFO flyovers
 │   ├── Navbar.tsx             # Fixed nav with mobile hamburger + Resume link
-│   ├── HeroSection.tsx        # Intro, CTA, headphones hint
+│   ├── HeroSection.tsx        # Intro and CTA
 │   ├── ExperienceSection.tsx  # Work history timeline
 │   ├── ProjectsSection.tsx    # Project cards with live/GitHub links
 │   ├── SkillsSection.tsx      # Tech stack grid
 │   └── ContactSection.tsx     # Contact links + resume download
 ├── pages/
 │   └── Index.tsx              # Page composition
-└── index.css                  # Keyframe animations, theme variables
+└── index.css                  # Keyframe animations, space theme variables
 public/
-├── forest-ambience.mp3        # Night forest soundscape
-├── jatanr.pdf                 # Resume
+├── Resume.pdf                 # Resume
 └── favicon.svg                # JR. monogram favicon
 ```
 
