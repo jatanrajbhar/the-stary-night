@@ -34,10 +34,16 @@ export default function SpaceVisitors() {
     };
     resize();
 
+    let lastWidth = window.innerWidth;
     let resizeTimer: ReturnType<typeof setTimeout>;
     const onResize = () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(resize, 200);
+      resizeTimer = setTimeout(() => {
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          resize();
+        }
+      }, 150);
     };
     window.addEventListener('resize', onResize);
 
@@ -319,11 +325,8 @@ export default function SpaceVisitors() {
   }, []);
 
   return (
-    <div style={{ position: 'sticky', top: 0, height: 0, zIndex: 8, pointerEvents: 'none' }}>
-      <canvas
-        ref={canvasRef}
-        style={{ position: 'absolute', top: 0, left: 0, width: '100vw', height: '100vh', pointerEvents: 'none' }}
-      />
+    <div style={{ position: 'fixed', inset: 0, zIndex: 8, pointerEvents: 'none', transform: 'translateZ(0)', willChange: 'transform' }}>
+      <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block', pointerEvents: 'none' }} />
     </div>
   );
 }

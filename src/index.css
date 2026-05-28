@@ -71,6 +71,7 @@
 
   html {
     scroll-behavior: smooth;
+    overscroll-behavior: none;
   }
 
   ::-webkit-scrollbar {
