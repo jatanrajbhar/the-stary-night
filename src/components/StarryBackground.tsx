@@ -204,20 +204,28 @@ export default function StarryBackground() {
     };
 
     resize();
-    window.addEventListener('resize', resize);
+
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 200);
+    };
+    window.addEventListener('resize', onResize);
     draw();
 
     return () => {
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
+      clearTimeout(resizeTimer);
       cancelAnimationFrame(animationId);
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 z-0 pointer-events-none"
-      style={{ willChange: 'transform', transform: 'translateZ(0)' }}
-    />
+    <div style={{ position: 'sticky', top: 0, height: 0, zIndex: 0, pointerEvents: 'none' }}>
+      <canvas
+        ref={canvasRef}
+        style={{ position: 'absolute', top: 0, left: 0, width: '100vw', height: '100vh', pointerEvents: 'none' }}
+      />
+    </div>
   );
 }

@@ -1,47 +1,52 @@
 import { motion } from 'framer-motion';
 
 const skillGroups = [
-  { category: 'Languages',  skills: ['Python', 'SQL', 'C++', 'JavaScript'] },
-  { category: 'Backend',    skills: ['Node.js', 'Express.js', 'REST APIs'] },
-  { category: 'Frontend',   skills: ['React.js', 'Tailwind CSS', 'HTML5', 'CSS3'] },
-  { category: 'Database',   skills: ['MySQL', 'Data Modeling'] },
-  { category: 'Tools',      skills: ['MS Excel (VBA)', 'Power BI', 'Git'] },
-  { category: 'Libraries',  skills: ['Pandas', 'PDF.js', 'pdf-lib'] },
+  { category: 'Languages', skills: ['Python', 'SQL', 'C++', 'JavaScript'] },
+  { category: 'Backend', skills: ['Node.js', 'Express.js', 'REST APIs'] },
+  { category: 'Frontend', skills: ['React.js', 'Tailwind CSS', 'HTML5', 'CSS3'] },
+  { category: 'Database', skills: ['MySQL', 'Data Modeling'] },
+  { category: 'Tools', skills: ['MS Excel (VBA)', 'Power BI', 'Git'] },
+  { category: 'Libraries', skills: ['Pandas', 'PDF.js', 'pdf-lib'] },
 ];
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-24 px-6">
+    <section id="skills" className="py-14 px-6 bg-transparent">
       <div className="max-w-5xl mx-auto">
-
-        <motion.div
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="font-mono text-xs tracking-widest text-primary uppercase mb-4"
+        >
+          Skills
+        </motion.p>
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="text-3xl md:text-4xl font-bold tracking-tight mb-16"
         >
-          <p className="font-mono text-xs tracking-widest text-primary uppercase mb-3">Skills</p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Tech stack.</h2>
-        </motion.div>
+          Tech stack.
+        </motion.h2>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {skillGroups.map((group, gi) => (
             <motion.div
               key={group.category}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: gi * 0.07 }}
-              className="rounded-xl border border-white/[0.07] bg-white/[0.025] backdrop-blur-sm p-5"
+              transition={{ delay: gi * 0.08 }}
             >
-              <h3 className="font-mono text-[10px] text-primary uppercase tracking-widest mb-4">
+              <h3 className="font-mono text-xs text-primary uppercase tracking-wider mb-4">
                 {group.category}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 text-xs rounded-lg border border-white/[0.07] bg-white/[0.03] text-muted-foreground hover:border-primary/35 hover:text-primary hover:bg-primary/[0.07] transition-all duration-200 cursor-default"
+                    className="px-3 py-1.5 text-sm rounded-md border border-border bg-secondary/60 backdrop-blur-sm text-secondary-foreground hover:border-primary/50 hover:text-primary hover:bg-primary/10 transition-all duration-300 cursor-default"
                   >
                     {skill}
                   </span>

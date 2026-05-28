@@ -33,7 +33,13 @@ export default function SpaceVisitors() {
       canvas.height = window.innerHeight;
     };
     resize();
-    window.addEventListener('resize', resize);
+
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 200);
+    };
+    window.addEventListener('resize', onResize);
 
     const comets: Comet[] = [];
     const ufos: UFO[] = [];
@@ -304,7 +310,8 @@ export default function SpaceVisitors() {
     animate();
 
     return () => {
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
+      clearTimeout(resizeTimer);
       cancelAnimationFrame(rafId);
       clearTimeout(cometTimer);
       clearTimeout(ufoTimer);
@@ -312,13 +319,11 @@ export default function SpaceVisitors() {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      style={{
-        position: 'fixed', inset: 0, zIndex: 8,
-        pointerEvents: 'none',
-        willChange: 'transform', transform: 'translateZ(0)',
-      }}
-    />
+    <div style={{ position: 'sticky', top: 0, height: 0, zIndex: 8, pointerEvents: 'none' }}>
+      <canvas
+        ref={canvasRef}
+        style={{ position: 'absolute', top: 0, left: 0, width: '100vw', height: '100vh', pointerEvents: 'none' }}
+      />
+    </div>
   );
 }
