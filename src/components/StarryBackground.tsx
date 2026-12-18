@@ -11,17 +11,6 @@ interface Star {
   hue: number;
 }
 
-interface ShootingStar {
-  x: number;
-  y: number;
-  len: number;
-  speed: number;
-  opacity: number;
-  angle: number;
-  life: number;
-  maxLife: number;
-}
-
 interface Nebula {
   x: number;
   y: number;
@@ -44,12 +33,11 @@ export default function StarryBackground() {
 
     let animationId: number;
     let stars: Star[] = [];
-    let shootingStars: ShootingStar[] = [];
     let nebulae: Nebula[] = [];
 
     const resize = () => {
       canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      canvas.height = canvas.clientHeight;
       initStars();
       initNebulae();
     };
@@ -91,19 +79,6 @@ export default function StarryBackground() {
         driftX: (Math.random() - 0.5) * 0.04,
         driftY: (Math.random() - 0.5) * 0.03,
       }));
-    };
-
-    const spawnShootingStar = () => {
-      shootingStars.push({
-        x: Math.random() * canvas.width * 0.8,
-        y: Math.random() * canvas.height * 0.45,
-        len: Math.random() * 100 + 50,
-        speed: Math.random() * 10 + 7,
-        opacity: 1,
-        angle: Math.PI / 4 + (Math.random() - 0.5) * 0.35,
-        life: 0,
-        maxLife: Math.random() * 45 + 30,
-      });
     };
 
     let frame = 0;
@@ -164,41 +139,6 @@ export default function StarryBackground() {
         ctx.fill();
       }
 
-      // Shooting stars
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const ss = shootingStars[i];
-        ss.x += Math.cos(ss.angle) * ss.speed;
-        ss.y += Math.sin(ss.angle) * ss.speed;
-        ss.life++;
-        ss.opacity = 1 - ss.life / ss.maxLife;
-
-        if (ss.life >= ss.maxLife) {
-          shootingStars.splice(i, 1);
-          continue;
-        }
-
-        const tailX = ss.x - Math.cos(ss.angle) * ss.len;
-        const tailY = ss.y - Math.sin(ss.angle) * ss.len;
-        const grad = ctx.createLinearGradient(tailX, tailY, ss.x, ss.y);
-        grad.addColorStop(0, 'rgba(255,255,255,0)');
-        grad.addColorStop(0.6, `rgba(180,210,255,${ss.opacity * 0.4})`);
-        grad.addColorStop(1, `rgba(255,255,255,${ss.opacity})`);
-
-        ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(ss.x, ss.y);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(ss.x, ss.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${ss.opacity})`;
-        ctx.fill();
-      }
-
-      if (Math.random() < 0.016) spawnShootingStar();
-
       frame++;
       animationId = requestAnimationFrame(draw);
     };
@@ -229,7 +169,7 @@ export default function StarryBackground() {
   }, []);
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', transform: 'translateZ(0)', willChange: 'transform' }}>
+    <div aria-hidden="true" className="sky-layer" style={{ zIndex: 0 }}>
       <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block', pointerEvents: 'none' }} />
     </div>
   );

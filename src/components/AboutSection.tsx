@@ -1,57 +1,37 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import Reveal from './Reveal';
+
+const facts = [
+  { label: 'Now', value: 'Software Developer at GSC Intime Services' },
+  { label: 'Based in', value: 'Mumbai, India' },
+  { label: 'Degree', value: 'B.Sc. in Information Technology, University of Mumbai' },
+  { label: 'Works in', value: 'TypeScript, Python, Node.js, PostgreSQL, React' },
+];
 
 export default function AboutSection() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [80, -80]);
-
   return (
-    <section id="about" ref={ref} className="relative py-14 px-6 bg-transparent">
-      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <motion.div style={{ y }}>
-          <p className="font-mono text-xs tracking-widest text-primary uppercase mb-4">About</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
-            Building tools that<br />
-            <span className="text-muted-foreground">matter.</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed mb-4">
-            Results-driven B.Sc. IT graduate currently developing Python automation tools
-            to streamline chartered accountant workflows at a fintech firm. Proficient in
-            SQL, Python, JavaScript, and modern web technologies.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            Beyond code, I'm a state-level powerlifting medalist — discipline and consistency
-            drive everything I do.
-          </p>
-        </motion.div>
-
-        <motion.div
-          style={{ y: useTransform(scrollYProgress, [0, 1], [-40, 40]) }}
-          className="space-y-4"
-        >
-          {[
-            { label: 'Location', value: 'Mumbai, India' },
-            { label: 'Education', value: 'B.Sc. IT, Mumbai University' },
-            { label: 'Current Role', value: 'Developer @ GSC Intime Services' },
-            { label: 'Focus', value: 'Automation · Full-Stack · Data' },
-          ].map((item, i) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="flex justify-between items-baseline border-b border-border/60 pb-3 hover:border-primary/40 transition-colors duration-300"
-            >
-              <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider">{item.label}</span>
-              <span className="text-sm font-medium">{item.value}</span>
-            </motion.div>
-          ))}
-        </motion.div>
+    <section id="about" className="relative bg-gradient-to-b from-background to-transparent to-60%">
+      <div className="section grid gap-12 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16">
+        <Reveal>
+          <h2 className="section-title">I build tools people use every working day.</h2>
+          <div className="mt-6 max-w-[38rem] space-y-4 text-lg text-muted-foreground">
+            <p>
+              I have over a year of experience shipping production software: a reconciliation pipeline that checks 10,000+ records a session, an office platform with 15+ daily users, and a learning platform with 61 data models and 369 automated tests.
+            </p>
+            <p>
+              I’m comfortable across the whole stack. I design the schema, write the API and build the interface, then stay for the rollout to fix what real use turns up.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <dl className="divide-y divide-border border-y border-border">
+            {facts.map((fact) => (
+              <div key={fact.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 py-4">
+                <dt className="text-muted-foreground">{fact.label}</dt>
+                <dd className="font-medium">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   );
