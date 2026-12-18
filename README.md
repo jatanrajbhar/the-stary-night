@@ -1,70 +1,51 @@
 # Jatan Rajbhar — Portfolio
 
-Personal portfolio website for Jatan Rajbhar, full-stack developer based in Mumbai, India. Features an immersive space theme with a live starry sky, drifting nebulae, random comets, and UFO flyovers.
+Personal portfolio website for Jatan Rajbhar, full-stack developer based in Mumbai, India. An animated, painted night sky over Mumbai.
 
-## Live Features
+## What's here
 
-- **Starry night background** — GPU-accelerated canvas with 350 stars (twinkling, colored halos on large stars), drifting nebula clouds, and shooting stars
-- **Random comets** — tapered gradient tails with glowing nuclei; spawn every 2–7 s from random screen edges in cyan, blue, gold, or purple
-- **UFO flyovers** — detailed flying saucer with dome, glow ring, green tractor beam, and 5 independently blinking colored lights; crosses the screen every 10–24 s with a gentle bob
-- **Space color theme** — electric blue accent (`hsl(210 100% 62%)`) across all UI elements, with blue→purple gradient text
-- **Responsive** — mobile hamburger nav, fluid layout across all screen sizes
+- **Painted sky**: a WebGL2 shader draws moving brushstrokes around a moon, stars and swirls, at full strength in the hero and contact sections and dimmed behind the content. Recovers by itself if the GPU resets, and falls back to a still of the same painting (`src/assets/sky-*.webp`) where WebGL2 isn't available.
+- **Mumbai skyline**: always fully visible on the first screen. SVG towers, Gateway of India and Bandra-Worli Sea Link.
+- **Shooting stars and a UFO**: occasional visitors, only in the hero and contact sections. Timing is in `src/components/SpaceVisitors.tsx`.
+- **Contact form**: sends to Telegram through a serverless function. A UFO beams up the Send button's label while the message is in flight.
+- **Accessible and responsive**: keyboard friendly, and still when the visitor prefers reduced motion.
 
 ## Stack
 
-| Layer | Technology |
-| --- | --- |
-| Framework | React 18 + TypeScript |
-| Build | Vite |
-| Styling | Tailwind CSS + shadcn/ui |
-| Animation | Framer Motion + Canvas API |
-| Font | Space Grotesk · JetBrains Mono |
+React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, WebGL2 and one Vercel Function. Fonts are Young Serif and Hanken Grotesk, self-hosted (SIL Open Font License).
 
-## Project Structure
-
-```text
-src/
-├── components/
-│   ├── StarryBackground.tsx   # Canvas sky — stars, nebula, shooting stars (GPU-accelerated, no parallax)
-│   ├── SpaceVisitors.tsx      # Canvas overlay — comets and UFO flyovers
-│   ├── Navbar.tsx             # Fixed nav with mobile hamburger + Resume link
-│   ├── HeroSection.tsx        # Intro and CTA
-│   ├── ExperienceSection.tsx  # Work history timeline
-│   ├── ProjectsSection.tsx    # Project cards with live/GitHub links
-│   ├── SkillsSection.tsx      # Tech stack grid
-│   └── ContactSection.tsx     # Contact links + resume download
-├── pages/
-│   └── Index.tsx              # Page composition
-└── index.css                  # Keyframe animations, space theme variables
-public/
-├── Resume.pdf                 # Resume
-└── favicon.svg                # JR. monogram favicon
-```
-
-## Getting Started
+## Getting started
 
 ```bash
 npm install
-npm run dev
-```
-
-Open <http://localhost:8080>.
-
-```bash
+npm run dev       # http://localhost:8080, including /api/contact
 npm run build     # production build
-npm run preview   # preview production build locally
-npm run lint      # eslint
-npm test          # vitest
+npm run lint
+npm test
 ```
 
-## Projects Featured
+## Connect the form to Telegram
 
-| Project | Tech | Link |
-| --- | --- | --- |
-| GST 2B Reconciliation Tool | Python · Pandas · Tkinter | [GitHub](https://github.com/jatanrajbhar/GST_Reconciliation_Application) |
-| Office Management Portal | Node.js · Express · MySQL | [Live](https://jatanofficeportal.vercel.app/) |
-| PDF Redact & Merge Tool | PDF.js · pdf-lib · Tailwind CSS | [Live](https://redact-and-merge-tool.vercel.app/) |
-| Zepto & OLA Data Analytics | SQL · Data Cleaning · BI | [GitHub](https://github.com/jatanrajbhar/Data_Analyst_Portfolio_Project_On_Zepto) |
+1. In Telegram, open **@BotFather**, send `/newbot`, and copy the token it gives you.
+2. Open your new bot and send it any message. Bots can't write to you first.
+3. Visit `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number at `message.chat.id`.
+4. Locally, copy `.env.example` to `.env.local`, fill in both values, and restart `npm run dev`.
+5. On Vercel, add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` under **Settings > Environment Variables**, then redeploy.
+
+Never prefix these with `VITE_`: that would publish the token to every visitor. Until both are set, the form tells visitors the message didn't send and offers an email link.
+
+## Where to change things
+
+| What | File |
+| --- | --- |
+| Colours and shared styles | `src/index.css` |
+| Email and profile links | `src/lib/profile.ts` |
+| Projects and their diagrams | `src/components/ProjectsSection.tsx`, `ProjectDiagrams.tsx` |
+| Skills star chart | `src/components/SkillsSection.tsx` |
+| Form and Send animation | `src/components/ContactForm.tsx`, `SendButton.tsx` |
+| Telegram delivery | `api/contact.ts` |
+| Resume | `public/Resume.pdf` |
+| Link preview image | `public/og.jpg` |
 
 ## Contact
 

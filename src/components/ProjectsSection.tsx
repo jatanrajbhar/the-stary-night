@@ -1,115 +1,125 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import type { ReactNode } from 'react';
+import Reveal from './Reveal';
+import ArrowIcon from './ArrowIcon';
+import { AcademyDiagram, MarketDiagram, ReconciliationDiagram } from './ProjectDiagrams';
 
-const projects = [
+interface Project {
+  title: string;
+  stack: string;
+  summary: string;
+  details: string[];
+  links: { label: string; href: string }[];
+  diagram: ReactNode;
+}
+
+const academy: Project = {
+  title: 'Webwright Academy',
+  stack: 'TypeScript, Next.js, NestJS, PostgreSQL',
+  summary: 'A production learning platform, built as one TypeScript monorepo: a public site, a student portal and an admin panel on a shared API.',
+  details: [
+    'Lecture quizzes, live classes, verifiable PDF certificates and Razorpay checkout with GST invoicing',
+    'Role-based admin access with mandatory two-factor authentication',
+    '369 automated tests, deployed with Docker on Vercel, Railway and Supabase',
+  ],
+  links: [
+    { label: 'Visit the site', href: 'https://site-sooty-five-44.vercel.app/' },
+    { label: 'GitHub', href: 'https://github.com/jatanrajbhar/Learning-management-system' },
+  ],
+  diagram: <AcademyDiagram />,
+};
+
+const others: Project[] = [
   {
     title: 'GST 2B Reconciliation Tool',
-    tech: 'Python · Pandas · Tkinter',
-    description: 'Portable desktop app for automated GST and E-Invoice reconciliation, validating transactions across multiple document types.',
-    year: '2026',
-    link: 'https://github.com/jatanrajbhar/GST_Reconciliation_Application',
-    linkLabel: 'GitHub',
+    stack: 'Python, Pandas, Streamlit, Tkinter',
+    summary: 'Matches GSTR-2B returns, e-\u2060invoice JSON and purchase registers across 10,000+ rows a session. In daily production use.',
+    details: [
+      'Tolerance-based fuzzy matching on invoice numbers, dates and tax values',
+      'Colour-coded reports, from a desktop client and a web app that share one core',
+    ],
+    links: [
+      { label: 'Open the app', href: 'https://gstreconciliationweb-2uyaad7pked3f7opgmwvd2.streamlit.app/' },
+      { label: 'GitHub', href: 'https://github.com/jatanrajbhar/E-Invoice-Reconciliation-Tool' },
+    ],
+    diagram: <ReconciliationDiagram />,
   },
   {
-    title: 'Office Management Portal',
-    tech: 'Node.js · Express · MySQL',
-    description: 'SPA for internal office management — task tracking, calendar events, leave requests, and team dashboards via REST API.',
-    year: '2026',
-    link: 'https://jatanofficeportal.vercel.app/',
-    linkLabel: 'Live Demo',
-  },
-  {
-    title: 'PDF Redact & Merge Tool',
-    tech: 'PDF.js · pdf-lib · Tailwind CSS',
-    description: 'Fully client-side browser app for PDF redaction and merging with zero server uploads, ensuring data privacy.',
-    year: '2025',
-    link: 'https://redact-and-merge-tool.vercel.app/',
-    linkLabel: 'Live Demo',
-  },
-  {
-    title: 'Zepto & OLA Data Analytics',
-    tech: 'SQL · Data Cleaning · BI',
-    description: 'End-to-end analytics on real-world e-commerce and ride-hailing datasets with advanced SQL queries.',
-    year: '2024',
-    link: 'https://github.com/jatanrajbhar/Data_Analyst_Portfolio_Project_On_Zepto',
-    linkLabel: 'GitHub',
+    title: 'Twitter Market Intel',
+    stack: 'Python, Selenium, Pandas, scikit-learn',
+    summary: 'Reads Indian stock-market discussion on X across 22 hashtags, without a paid API, and scores its sentiment.',
+    details: [
+      'Concurrent Selenium workers, with two-layer removal of bots and spam over Parquet storage',
+      'Engagement-weighted TF-IDF sentiment with a negation-aware lexicon, at 95% confidence',
+    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/jatanrajbhar/Twitter_market_intel' }],
+    diagram: <MarketDiagram />,
   },
 ];
 
-function ArrowIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M2.5 11.5L11.5 2.5M11.5 2.5H5.5M11.5 2.5V8.5" />
-    </svg>
-  );
-}
+const earlier = [
+  { title: 'PDF Redact & Merge', note: 'Redacts and merges PDFs entirely in the browser, with no uploads', href: 'https://redact-and-merge-tool.vercel.app/' },
+  { title: 'Zepto & Ola data analysis', note: 'SQL analysis of e-commerce and ride-hailing datasets', href: 'https://github.com/jatanrajbhar/Data_Analyst_Portfolio_Project_On_Zepto' },
+];
 
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "center center"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [0, 1]);
-
+function Details({ project }: { project: Project }) {
   return (
-    <motion.div
-      ref={ref}
-      style={{ y, opacity }}
-      className="group relative p-6 md:p-8 rounded-lg border border-border bg-card/60 backdrop-blur-sm hover:border-primary/50 hover:animate-glow-pulse transition-colors duration-500 flex flex-col"
-    >
-      <div className="flex items-baseline justify-between mb-4">
-        <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, '0')}</span>
-        <span className="font-mono text-xs text-muted-foreground">{project.year}</span>
-      </div>
-      <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
-        {project.title}
-      </h3>
-      <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-1">{project.description}</p>
-      <div className="flex items-center justify-between">
-        <p className="font-mono text-xs text-muted-foreground">{project.tech}</p>
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
-        >
-          {project.linkLabel}
-          <ArrowIcon />
-        </a>
-      </div>
-    </motion.div>
+    <>
+      <h3 className="text-[1.75rem] leading-tight">{project.title}</h3>
+      <p className="mt-2 text-mist">{project.stack}</p>
+      <p className="mt-4 text-lg">{project.summary}</p>
+      <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground marker:text-primary">
+        {project.details.map((detail) => <li key={detail}>{detail}</li>)}
+      </ul>
+      <p className="mt-auto flex flex-wrap gap-x-7 gap-y-2 pt-6">
+        {project.links.map((link) => (
+          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label}: ${project.title}`} className="link">
+            {link.label} <ArrowIcon />
+          </a>
+        ))}
+      </p>
+    </>
   );
 }
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="py-14 px-6 bg-transparent">
-      <div className="max-w-5xl mx-auto">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="font-mono text-xs tracking-widest text-primary uppercase mb-4"
-        >
-          Projects
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-bold tracking-tight mb-16"
-        >
-          Selected work.
-        </motion.h2>
+    <section id="projects" className="section">
+      <Reveal>
+        <h2 className="section-title">Projects</h2>
+      </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
-          ))}
-        </div>
+      <Reveal className="mt-12">
+        <article className="grid overflow-hidden rounded-3xl bg-card/95 lg:grid-cols-2">
+          <div className="flex items-center bg-cobalt p-5 sm:p-10">{academy.diagram}</div>
+          <div className="flex flex-col p-6 sm:p-10"><Details project={academy} /></div>
+        </article>
+      </Reveal>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        {others.map((project, i) => (
+          <Reveal key={project.title} delay={i * 0.1} className="h-full min-w-0">
+            <article className="flex h-full flex-col rounded-3xl bg-card/95 p-6 sm:p-10">
+              <div className="mb-8">{project.diagram}</div>
+              <Details project={project} />
+            </article>
+          </Reveal>
+        ))}
       </div>
+
+      <Reveal className="mt-14">
+        <h3 className="text-2xl">Earlier work</h3>
+        <ul className="mt-4 divide-y divide-border border-y border-border">
+          {earlier.map((item) => (
+            <li key={item.title}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className="grid gap-x-8 py-4 transition-colors hover:text-primary md:grid-cols-[16rem_minmax(0,1fr)_auto] md:items-center">
+                <span className="text-lg font-semibold">{item.title}</span>
+                <span className="text-muted-foreground">{item.note}</span>
+                <span className="hidden text-primary md:block"><ArrowIcon /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

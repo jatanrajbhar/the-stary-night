@@ -1,53 +1,67 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Young Serif';
+  src: url('./assets/fonts/young-serif.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('./assets/fonts/hanken-grotesk.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @layer base {
   :root {
-    --background: 220 14% 4%;
-    --foreground: 0 0% 93%;
+    color-scheme: dark;
 
-    --card: 220 14% 7%;
-    --card-foreground: 0 0% 93%;
+    --background: 226 57% 9%;
+    --foreground: 46 52% 91%;
 
-    --popover: 220 14% 7%;
-    --popover-foreground: 0 0% 93%;
+    --card: 226 54% 14%;
+    --card-foreground: 46 52% 91%;
 
-    --primary: 210 100% 62%;
-    --primary-foreground: 220 14% 4%;
+    --popover: 226 54% 14%;
+    --popover-foreground: 46 52% 91%;
 
-    --secondary: 220 14% 11%;
-    --secondary-foreground: 0 0% 70%;
+    /* Chrome yellow, the colour of the moon and the lit windows */
+    --primary: 45 90% 61%;
+    --primary-foreground: 226 57% 9%;
 
-    --muted: 220 14% 11%;
-    --muted-foreground: 0 0% 45%;
+    --secondary: 225 48% 20%;
+    --secondary-foreground: 46 52% 91%;
 
-    --accent: 210 100% 62%;
-    --accent-foreground: 220 14% 4%;
+    --muted: 225 48% 20%;
+    --muted-foreground: 222 40% 79%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: 225 48% 20%;
+    --accent-foreground: 46 52% 91%;
 
-    --border: 220 14% 14%;
-    --input: 220 14% 14%;
-    --ring: 210 100% 62%;
+    --destructive: 12 90% 70%;
+    --destructive-foreground: 226 57% 9%;
 
-    --radius: 0.5rem;
+    --border: 224 38% 30%;
+    --input: 224 34% 46%;
+    --ring: 45 90% 61%;
 
-    --font-heading: 'Space Grotesk', sans-serif;
-    --font-body: 'Space Grotesk', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 0.75rem;
 
-    --sidebar-background: 220 14% 4%;
-    --sidebar-foreground: 0 0% 93%;
-    --sidebar-primary: 210 100% 62%;
-    --sidebar-primary-foreground: 220 14% 4%;
-    --sidebar-accent: 220 14% 11%;
-    --sidebar-accent-foreground: 0 0% 93%;
-    --sidebar-border: 220 14% 14%;
-    --sidebar-ring: 210 100% 62%;
+    /* Paint colours used by the illustrations */
+    --cobalt: 219 62% 34%;
+    --mist: 212 58% 74%;
+    --ember: 14 95% 68%;
+
+    --sidebar-background: 226 57% 9%;
+    --sidebar-foreground: 46 52% 91%;
+    --sidebar-primary: 45 90% 61%;
+    --sidebar-primary-foreground: 226 57% 9%;
+    --sidebar-accent: 225 48% 20%;
+    --sidebar-accent-foreground: 46 52% 91%;
+    --sidebar-border: 224 38% 30%;
+    --sidebar-ring: 45 90% 61%;
   }
 }
 
@@ -56,107 +70,146 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-body);
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-  }
-
-  code, pre {
-    font-family: var(--font-mono);
-  }
-
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
     overscroll-behavior: none;
+    background: hsl(var(--background));
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    @apply font-heading font-normal;
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
 
   ::-webkit-scrollbar {
-    width: 4px;
+    width: 10px;
   }
   ::-webkit-scrollbar-track {
     background: hsl(var(--background));
   }
   ::-webkit-scrollbar-thumb {
     background: hsl(var(--border));
-    border-radius: 2px;
+    border: 2px solid hsl(var(--background));
+    border-radius: 5px;
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(270 80% 70%));
+@layer components {
+  .section {
+    @apply relative mx-auto w-full max-w-6xl px-5 sm:px-8 py-20 md:py-28;
+  }
+  .section-title {
+    @apply text-4xl md:text-5xl leading-[1.08] tracking-[-0.01em];
   }
 
-  .glow {
-    box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.3);
+  /* Keeps text crisp on the bright paint without a panel behind it */
+  .paint-text {
+    text-shadow: 0 1px 2px hsl(var(--background) / 0.9), 0 0 12px hsl(var(--background) / 0.55);
   }
 
-  .line-accent {
-    @apply relative;
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 font-semibold transition-colors duration-200;
   }
-  .line-accent::before {
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-[hsl(47_100%_74%)];
+  }
+  .btn-quiet {
+    @apply btn border border-foreground/40 bg-background/50 text-foreground hover:border-foreground hover:bg-background/80;
+  }
+
+  .link {
+    @apply relative inline-flex items-center gap-1.5 font-semibold text-primary underline decoration-primary/40 decoration-2 underline-offset-4 transition-colors hover:decoration-primary;
+  }
+  /* Thumb-sized tap area without changing the layout */
+  .link::after {
     content: '';
-    @apply absolute left-0 top-0 w-px h-full;
-    background: linear-gradient(to bottom, transparent, hsl(var(--primary)), transparent);
+    @apply absolute -inset-x-2 -inset-y-2.5;
   }
 
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+  /* Full-screen canvas layers. lvh ignores the mobile address bar, so the sky
+     doesn't stretch as the bar slides away. */
+  .sky-layer {
+    @apply pointer-events-none fixed inset-x-0 top-0;
+    height: 100vh;
+    height: 100lvh;
+    transform: translateZ(0);
   }
-  .animate-float-slow {
-    animation: float 9s ease-in-out infinite;
+
+  .field {
+    @apply block w-full rounded-lg border border-input bg-background/70 px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted-foreground/80 hover:border-mist focus-visible:border-primary;
   }
-  .animate-glow-pulse {
-    animation: glow-pulse 3s ease-in-out infinite;
-  }
-  .animate-shimmer {
-    animation: shimmer 2.5s ease-in-out infinite;
-  }
-  .animate-fade-up {
-    animation: fade-up 0.7s ease-out forwards;
-  }
-  .animate-twinkle {
-    animation: twinkle 3s ease-in-out infinite;
+  .field[aria-invalid='true'] {
+    @apply border-destructive;
   }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-10px); }
+/* Skills star chart: pointing at one constellation fades the others */
+.constellation {
+  transition: opacity 0.3s ease;
+}
+.star-chart:hover .constellation:not(:hover) {
+  opacity: 0.32;
 }
 
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.25), 0 0 60px -20px hsl(var(--primary) / 0.1); }
-  50%       { box-shadow: 0 0 35px -5px hsl(var(--primary) / 0.55), 0 0 80px -15px hsl(var(--primary) / 0.25); }
+/* Dashes that travel along the project diagrams */
+.flow-line {
+  stroke-dasharray: 5 7;
+  animation: flow-line 1.4s linear infinite;
+}
+@keyframes flow-line {
+  to { stroke-dashoffset: -24; }
 }
 
-@keyframes shimmer {
-  0%, 100% { opacity: 0.7; }
-  50%       { opacity: 1; }
+.window-flicker {
+  animation: window-flicker 7s ease-in-out infinite;
+}
+@keyframes window-flicker {
+  0%, 42%, 100% { opacity: 1; }
+  48%, 86% { opacity: 0.15; }
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+.ufo-bob {
+  animation: ufo-bob 3.2s ease-in-out infinite;
+}
+@keyframes ufo-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+.ufo-light {
+  animation: ufo-light 1.2s ease-in-out infinite;
+}
+@keyframes ufo-light {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50%       { opacity: 1;   transform: scale(1.15); }
-}
-
-/* ── Space Theme ──────────────────────────────────────────────── */
-@keyframes orbit {
-  from { transform: rotate(0deg) translateX(var(--orbit-r, 60px)) rotate(0deg); }
-  to   { transform: rotate(360deg) translateX(var(--orbit-r, 60px)) rotate(-360deg); }
-}
-
-@keyframes planet-pulse {
-  0%, 100% { box-shadow: 0 0 20px -4px hsl(var(--primary) / 0.4), 0 0 60px -20px hsl(var(--primary) / 0.15); }
-  50%       { box-shadow: 0 0 35px -4px hsl(var(--primary) / 0.7), 0 0 90px -15px hsl(var(--primary) / 0.3); }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flow-line, .window-flicker, .ufo-bob, .ufo-light {
+    animation: none;
+  }
 }
